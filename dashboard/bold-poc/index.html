@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Bold Coffee · Campaign Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast-wrap">
+  <div class="toast" id="toast">
+    <div class="toast-icon-wrap" id="t-icon-wrap">
+      <span id="t-icon">⚡</span>
+    </div>
+    <div class="toast-text">
+      <div class="toast-title" id="t-title">Alert</div>
+      <div class="toast-sub" id="t-sub">—</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- NAV -->
+  <div class="nav" id="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">BOLD</div>
+      <div class="nav-pipe"></div>
+      <div class="nav-title">Campaigns</div>
+    </div>
+    <div class="nav-actions">
+      <div class="live-pill">
+        <div class="live-dot"></div>
+        LIVE
+      </div>
+      <div class="live-pill" id="data-badge">● Conectando...</div>
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="icon-btn" onclick="refresh()" title="Refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- TIMESTAMP -->
+  <div class="updated-bar" id="updated-bar">Conectando con Meta Ads API...</div>
+
+  <!-- SUMMARY -->
+  <div class="section-header">
+    <div class="section-title">Resumen</div>
+    <button class="section-action">Ver todo</button>
+  </div>
+  <div class="summary-strip" style="margin-bottom:24px;">
+    <div class="summary-card">
+      <div class="sc-label">Spend Total</div>
+      <div class="sc-value" id="s-spend">$0</div>
+      <div class="sc-sub">3 días · 3 personas</div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-label">Leads</div>
+      <div class="sc-value" id="s-leads">0</div>
+      <div class="sc-sub up" id="s-leads-d">actualizando...</div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-label" id="s-cac-label">CAC Proxy (CPL)</div>
+      <div class="sc-value" id="s-cac">—</div>
+      <div class="sc-sub">kill-line $18 · CAC Proxy</div>
+    </div>
+    <div class="summary-card">
+      <div class="sc-label">Status</div>
+      <div class="sc-value" id="s-status" style="font-size:20px; line-height:1.6;">🕐</div>
+      <div class="sc-sub" id="s-status-sub">esperando datos</div>
+    </div>
+  </div>
+
+  <!-- WINNER -->
+  <div class="section-header">
+    <div class="section-title">Winner actual</div>
+  </div>
+  <div class="winner-card" id="winner-card" style="margin-bottom:12px;">
+    <div class="winner-left">
+      <div class="winner-badge">Mejor CAC</div>
+      <div class="winner-name" id="w-name">—</div>
+      <div class="winner-desc" id="w-desc">Esperando datos de campañas</div>
+    </div>
+    <div class="winner-cac">
+      <div class="winner-cac-label">CAC Proxy</div>
+      <div class="winner-cac-value" id="w-cac">—</div>
+      <div class="winner-cac-unit">mejor performance inicial</div>
+    </div>
+  </div>
+
+  <!-- TENTATIVE WINNER -->
+  <div id="tentative-card" style="margin-bottom:24px;display:none;">
+    <div style="
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    ">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <div id="t-badge" style="
+            font-size:11px;font-weight:700;letter-spacing:0.5px;
+            padding:4px 10px;border-radius:100px;
+            background:var(--amber-bg);color:var(--amber);
+          ">📡 Mayor atracción inicial (CTR)</div>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:var(--text);margin-bottom:4px;" id="t-name">—</div>
+        <div style="font-size:13px;color:var(--text-3);" id="t-desc">—</div>
+        <div style="font-size:11px;color:var(--text-3);margin-top:6px;font-style:italic;" id="t-note">—</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;">
+        <div style="font-size:11px;color:var(--text-3);margin-bottom:4px;">CTR</div>
+        <div style="font-size:36px;font-weight:700;line-height:1;" id="t-ctr">—</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:4px;" id="t-cpc">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTA METODOLÓGICA -->
+  <div style="
+    margin: -12px 0 20px 0;
+    padding: 10px 14px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--text-3);
+    line-height: 1.5;
+  ">
+    ⚡ Resultados basados en señal temprana con bajo volumen de inversión · Costo por lead como indicador predictivo del CAC al escalar · <strong style="color:var(--text-2);">No representa CAC final de cliente</strong>
+  </div>
+
+  <!-- PERSONAS -->
+  <div class="section-header">
+    <div class="section-title">Buyer Personas · Kill-line $18 · CAC Proxy</div>
+  </div>
+
+  <!-- CAC MODE SELECTOR -->
+  <div class="cac-selector-wrap">
+    <span class="cac-selector-label">CAC por</span>
+    <div class="cac-selector">
+      <button class="cac-seg" onclick="setCacMode('pageview')">👁 Visita</button>
+      <button class="cac-seg active" onclick="setCacMode('lead')">✉️ Email</button>
+      <button class="cac-seg" onclick="setCacMode('product')">🛍 Producto</button>
+    </div>
+  </div>
+
+  <div class="personas-grid">
+
+    <!-- HEALTH -->
+    <div class="persona-card is-winner" id="card-health">
+      <div class="persona-top">
+        <div class="persona-info">
+          <div class="persona-label"><span style="color:var(--green)">●</span> Persona 1</div>
+          <div class="persona-name">Health-Conscious</div>
+        </div>
+        <div class="persona-right">
+          <div class="status-pill active" id="pill-health">
+            <div class="status-pill-dot"></div>Activo
+          </div>
+        </div>
+      </div>
+      <div class="persona-cac-row">
+        <div>
+          <div class="cac-label">CAC Proxy</div>
+          <div class="persona-cac-value cac-green" id="cac-health">—</div>
+        </div>
+        <div class="persona-cac-meta">
+          <div class="cac-label">vs kill-line</div>
+          <div class="cac-vs" id="kl-diff-health">sin datos aún</div>
+        </div>
+      </div>
+      <div class="kl-bar-wrap">
+        <div class="kl-bar-header">
+          <div class="kl-bar-label">% kill-line usado</div>
+          <div class="kl-bar-pct" id="kl-pct-health" style="color:var(--green)">0%</div>
+        </div>
+        <div class="kl-track">
+          <div class="kl-fill green" id="kl-bar-health" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="persona-stats">
+        <div class="stat-box"><div class="stat-box-label">Spend</div><div class="stat-box-value" id="spend-health">$0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Impr.</div><div class="stat-box-value" id="impr-health">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Clicks</div><div class="stat-box-value" id="clicks-health">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Leads</div><div class="stat-box-value" id="leads-health">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">CPC</div><div class="stat-box-value" id="cpc-health">—</div></div>
+        <div class="stat-box"><div class="stat-box-label">CTR</div><div class="stat-box-value" id="ctr-health">—</div></div>
+        <div class="stat-box"><div class="stat-box-label">Conv. Rate</div><div class="stat-box-value" id="lcr-health">—</div></div>
+      </div>
+      <div class="sparkline" id="spark-health"></div>
+      <div class="persona-actions">
+        <button class="action-btn secondary">Ver ads</button>
+        <button class="action-btn secondary" id="btn-escalar-health" onclick="handleEscalar('health', this)">Monitorear</button>
+      </div>
+    </div>
+
+    <!-- EXPERIENTIAL -->
+    <div class="persona-card" id="card-exp">
+      <div class="persona-top">
+        <div class="persona-info">
+          <div class="persona-label"><span style="color:var(--amber)">●</span> Persona 2</div>
+          <div class="persona-name">Experiential</div>
+        </div>
+        <div class="persona-right">
+          <div class="status-pill active" id="pill-exp">
+            <div class="status-pill-dot"></div>Activo
+          </div>
+        </div>
+      </div>
+      <div class="persona-cac-row">
+        <div>
+          <div class="cac-label">CAC Proxy</div>
+          <div class="persona-cac-value cac-yellow" id="cac-exp">—</div>
+        </div>
+        <div class="persona-cac-meta">
+          <div class="cac-label">vs kill-line</div>
+          <div class="cac-vs" id="kl-diff-exp">sin datos aún</div>
+        </div>
+      </div>
+      <div class="kl-bar-wrap">
+        <div class="kl-bar-header">
+          <div class="kl-bar-label">% kill-line usado</div>
+          <div class="kl-bar-pct" id="kl-pct-exp" style="color:var(--yellow)">0%</div>
+        </div>
+        <div class="kl-track">
+          <div class="kl-fill yellow" id="kl-bar-exp" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="persona-stats">
+        <div class="stat-box"><div class="stat-box-label">Spend</div><div class="stat-box-value" id="spend-exp">$0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Impr.</div><div class="stat-box-value" id="impr-exp">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Clicks</div><div class="stat-box-value" id="clicks-exp">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Leads</div><div class="stat-box-value" id="leads-exp">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">CPC</div><div class="stat-box-value" id="cpc-exp">—</div></div>
+        <div class="stat-box"><div class="stat-box-label">CTR</div><div class="stat-box-value" id="ctr-exp">—</div></div>
+        <div class="stat-box"><div class="stat-box-label">Conv. Rate</div><div class="stat-box-value" id="lcr-exp">—</div></div>
+      </div>
+      <div class="sparkline" id="spark-exp"></div>
+      <div class="persona-actions">
+        <button class="action-btn secondary">Ver ads</button>
+        <button class="action-btn danger">Pausar</button>
+      </div>
+    </div>
+
+    <!-- ENTHUSIAST -->
+    <div class="persona-card" id="card-enth">
+      <div class="persona-top">
+        <div class="persona-info">
+          <div class="persona-label"><span style="color:var(--blue)">●</span> Persona 3</div>
+          <div class="persona-name">Enthusiast</div>
+        </div>
+        <div class="persona-right">
+          <div class="status-pill active" id="pill-enth">
+            <div class="status-pill-dot"></div>Activo
+          </div>
+        </div>
+      </div>
+      <div class="persona-cac-row">
+        <div>
+          <div class="cac-label">CAC Proxy</div>
+          <div class="persona-cac-value cac-yellow" id="cac-enth">—</div>
+        </div>
+        <div class="persona-cac-meta">
+          <div class="cac-label">vs kill-line</div>
+          <div class="cac-vs" id="kl-diff-enth">sin datos aún</div>
+        </div>
+      </div>
+      <div class="kl-bar-wrap">
+        <div class="kl-bar-header">
+          <div class="kl-bar-label">% kill-line usado</div>
+          <div class="kl-bar-pct" id="kl-pct-enth" style="color:var(--yellow)">0%</div>
+        </div>
+        <div class="kl-track">
+          <div class="kl-fill yellow" id="kl-bar-enth" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="persona-stats">
+        <div class="stat-box"><div class="stat-box-label">Spend</div><div class="stat-box-value" id="spend-enth">$0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Impr.</div><div class="stat-box-value" id="impr-enth">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Clicks</div><div class="stat-box-value" id="clicks-enth">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">Leads</div><div class="stat-box-value" id="leads-enth">0</div></div>
+        <div class="stat-box"><div class="stat-box-label">CPC</div><div class="stat-box-value" id="cpc-enth">—</div></div>
+        <div class="stat-box"><div class="stat-box-label">CTR</div><div class="stat-box-value" id="ctr-enth">—</div></div>
+        <div class="stat-box"><div class="stat-box-label">Conv. Rate</div><div class="stat-box-value" id="lcr-enth">—</div></div>
+      </div>
+      <div class="sparkline" id="spark-enth"></div>
+      <div class="persona-actions">
+        <button class="action-btn secondary">Ver ads</button>
+        <button class="action-btn danger">Pausar</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FUNNEL -->
+  <div class="section-header">
+    <div class="section-title">Funnel de Conversión</div>
+  </div>
+  <div class="funnel-card" style="margin-bottom:24px;">
+    <div class="funnel-title">Landing → Email → Producto</div>
+    <div class="funnel-sub" style="margin-bottom:16px;">Meta Pixel · PageView → Lead → ViewContent</div>
+    <div class="funnel-tabs">
+      <button class="funnel-tab active" onclick="setFunnelTab('health')">🟢 Health</button>
+      <button class="funnel-tab" onclick="setFunnelTab('exp')">🟡 Experiential</button>
+      <button class="funnel-tab" onclick="setFunnelTab('enth')">🔵 Enthusiast</button>
+    </div>
+    <div class="funnel-grid" id="funnel-grid"></div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="section-header">
+    <div class="section-title">Analítica</div>
+  </div>
+  <div class="bottom-grid">
+    <div class="chart-card">
+      <div class="chart-title">Spend diario</div>
+      <div class="chart-sub">USD · últimos 3 días</div>
+      <div class="bar-chart" id="bar-chart"></div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Health</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Experiential</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Enthusiast</div>
+      </div>
+    </div>
+    <div class="log-card">
+      <div class="chart-title" style="margin-bottom:4px;">Activity</div>
+      <div class="chart-sub" style="margin-bottom:16px;">Tiempo real</div>
+      <div class="log-list" id="log-list"></div>
+    </div>
+  </div>
+
+  <!-- LANDINGS -->
+  <div class="section-header" style="margin-top:8px;">
+    <div class="section-title">Landings en producción</div>
+  </div>
+  <div class="funnel-card" style="margin-bottom:32px;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <a href="https://boldcoffee-health.netlify.app" target="_blank" style="
+        display:flex;align-items:center;justify-content:space-between;
+        padding:12px 16px;background:var(--card-2);border-radius:12px;
+        border:1px solid var(--border);text-decoration:none;
+        transition:border-color 0.2s;
+      " onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--green);"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text);">Health-Conscious</div>
+            <div style="font-size:11px;color:var(--text-3);">boldcoffee-health.netlify.app</div>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+
+      <a href="https://boldcoffee-experiential.netlify.app" target="_blank" style="
+        display:flex;align-items:center;justify-content:space-between;
+        padding:12px 16px;background:var(--card-2);border-radius:12px;
+        border:1px solid var(--border);text-decoration:none;
+        transition:border-color 0.2s;
+      " onmouseover="this.style.borderColor='var(--amber)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--amber);"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text);">Experiential</div>
+            <div style="font-size:11px;color:var(--text-3);">boldcoffee-experiential.netlify.app</div>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+
+      <a href="https://boldcoffee-enthusiast.netlify.app" target="_blank" style="
+        display:flex;align-items:center;justify-content:space-between;
+        padding:12px 16px;background:var(--card-2);border-radius:12px;
+        border:1px solid var(--border);text-decoration:none;
+        transition:border-color 0.2s;
+      " onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--blue);"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text);">Enthusiast</div>
+            <div style="font-size:11px;color:var(--text-3);">boldcoffee-enthusiast.netlify.app</div>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <a href="https://bold.coffee/products/cafe-de-especialidad-honduras-lavado-84pts-sca?ref=health&discount=BOLD10" target="_blank" style="
+        display:flex;align-items:center;justify-content:space-between;
+        padding:12px 16px;background:var(--card-2);border-radius:12px;
+        border:1px solid var(--border);text-decoration:none;
+        transition:border-color 0.2s;margin-top:4px;
+      " onmouseover="this.style.borderColor='var(--text-2)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--text-3);"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text);">Producto Shopify + BOLD10</div>
+            <div style="font-size:11px;color:var(--text-3);">bold.coffee · Honduras Lavado 84pts</div>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+
+      <a href="https://formspree.io/forms/mbdpgrbr/submissions" target="_blank" style="
+        display:flex;align-items:center;justify-content:space-between;
+        padding:12px 16px;background:var(--card-2);border-radius:12px;
+        border:1px solid var(--border);text-decoration:none;
+        transition:border-color 0.2s;
+      " onmouseover="this.style.borderColor='var(--text-2)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--text-3);"></div>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--text);">Formspree · Leads Health</div>
+            <div style="font-size:11px;color:var(--text-3);">formspree.io · submissions</div>
+          </div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- FLOATING CHIEF OF STAFF -->
+<button class="chat-fab" onclick="toggleChat()" id="chat-fab" title="Chief of Staff">
+  <span class="fab-icon" id="fab-icon-chat">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </span>
+  <span class="fab-icon hidden" id="fab-icon-close" style="position:absolute;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </span>
+</button>
+
+<div class="chat-window" id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </div>
+    <div style="flex:1;">
+      <div class="chat-name">Chief of Staff</div>
+      <div class="chat-sub-label">Bold Coffee · AI</div>
+    </div>
+    <div class="chat-online-dot"></div>
+    <button onclick="toggleChat()" style="background:none;border:none;cursor:pointer;color:var(--text-3);padding:4px;margin-left:8px;display:flex;align-items:center;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg assistant">
+      <div class="msg-bubble">
+        Hola 👋 Soy tu Chief of Staff de Bold Coffee.<br>
+        Tengo los datos de las campañas en tiempo real.<br><br>
+        ¿En qué te ayudo?
+      </div>
+      <div class="msg-time">Ahora</div>
+    </div>
+  </div>
+  <div class="chat-suggestions" id="suggestions">
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">¿Cómo vamos hoy?</button>
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">¿Cuál persona gana?</button>
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">¿Escalamos Health?</button>
+    <button class="suggestion-btn" onclick="sendSuggestion(this)">Resumen ejecutivo</button>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" class="chat-input" id="chat-input"
+      placeholder="Preguntale al Chief of Staff..."
+      onkeydown="if(event.key==='Enter') sendMessage()">
+    <button class="chat-send" onclick="sendMessage()" id="send-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ES MODULES — sin bundler, nativo en browser -->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Meta Pixel Events -->
+  <script>
+    // Track PageView on load (already fired by Shopify pixel on bold.coffee)
+    // Here we track landing-specific events
+    window.fbq = window.fbq || function() {
+      (window.fbq.q = window.fbq.q || []).push(arguments);
+    };
+    
+    // Fire ViewContent when landing loads
+    window.addEventListener('load', function() {
+      if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', {
+          content_name: 'Bold Coffee Landing',
+          content_category: window.PERSONA_KEY || 'unknown',
+          currency: 'USD',
+          value: 44.00
+        });
+      }
+    });
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bold — Café Limpio, De Origen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --black:#1E1E1E;--white:#FFFFFF;--off:#F7F7F5;--gray:#8A8A8A;
+      --light:#E8E8E4;--green:#5A7A5E;--green-l:#EEF3EE;
+      --display:'Bebas Neue',sans-serif;--body:'Montserrat',sans-serif;
+      --ease:cubic-bezier(.22,.68,0,1.2);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--body);font-weight:300;background:var(--white);color:var(--black);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* NAV */
+    nav{position:fixed;inset:0 0 auto;z-index:999;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+    .nav-logo{font-family:var(--display);font-size:20px;letter-spacing:5px;color:var(--black);text-decoration:none}
+    .nav-cta{background:var(--black);color:var(--white);font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;border:none;border-radius:40px;cursor:pointer;transition:background .2s,transform .15s var(--ease);text-decoration:none;display:inline-block}
+    .nav-cta:hover{background:var(--green);transform:scale(1.03)}
+
+    /* HERO */
+    .hero{min-height:100svh;padding-top:60px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+    .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:80px 56px 80px 72px;z-index:2}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:var(--green-l);color:var(--green);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:7px 14px;border-radius:40px;width:fit-content;margin-bottom:32px}
+    .pill-dot{width:6px;height:6px;background:var(--green);border-radius:50%}
+    .hero-h1{font-family:var(--display);font-size:clamp(64px,7vw,100px);line-height:.92;letter-spacing:.5px;color:var(--black);margin-bottom:28px}
+    .hero-h1 .stroke{-webkit-text-stroke:2px var(--black);color:transparent}
+    .hero-desc{font-size:15px;line-height:1.75;color:var(--gray);max-width:380px;margin-bottom:44px}
+
+    /* CTA */
+    .cta-group{display:flex;flex-direction:column;gap:12px;max-width:400px}
+    .cta-row{display:flex;gap:8px}
+    .cta-input{flex:1;height:52px;padding:0 18px;background:var(--off);border:1.5px solid transparent;border-radius:12px;font-family:var(--body);font-size:14px;font-weight:300;color:var(--black);outline:none;transition:border-color .2s,background .2s}
+    .cta-input::placeholder{color:#BBBBBB}
+    .cta-input:focus{background:var(--white);border-color:var(--green)}
+    .cta-btn{height:52px;padding:0 24px;background:var(--black);color:var(--white);font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.5px;border:none;border-radius:12px;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s var(--ease),box-shadow .2s;box-shadow:0 4px 16px rgba(30,30,30,.18)}
+    .cta-btn:hover{background:var(--green);transform:translateY(-1px);box-shadow:0 8px 24px rgba(90,122,94,.3)}
+    .cta-fine{font-size:11px;color:#BBBBBB;letter-spacing:.3px;padding-left:2px}
+
+    /* SUCCESS HERO */
+    .success{display:none;flex-direction:column;gap:8px}
+    .success.show{display:flex}
+    .cta-group.hide{display:none}
+    .success-check{width:44px;height:44px;background:var(--green-l);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+    .success-check svg{stroke:var(--green)}
+    .success-title{font-family:var(--display);font-size:28px;letter-spacing:1px;color:var(--black)}
+    .success-sub{font-size:13px;color:var(--gray)}
+
+    /* HERO VISUAL */
+    .hero-visual{position:relative;display:flex;align-items:center;justify-content:center;background:var(--off);overflow:hidden}
+    .hero-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 55% 50%,rgba(90,122,94,.07) 0%,transparent 70%)}
+    .product-img{width:72%;max-width:400px;aspect-ratio:3/4;object-fit:cover;border-radius:4px;position:relative;z-index:1;box-shadow:0 24px 64px rgba(0,0,0,.10),0 4px 12px rgba(0,0,0,.06);animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    /* BADGES */
+    .badge{position:absolute;z-index:2;background:var(--white);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.10);padding:12px 16px;display:flex;align-items:center;gap:10px;animation:float 6s ease-in-out infinite}
+    .badge-1{top:22%;right:6%;animation-delay:-1s}
+    .badge-2{bottom:22%;left:6%;animation-delay:-3s}
+    .badge-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+    .badge-icon.green{background:var(--green-l)}
+    .badge-icon.dark{background:var(--black)}
+    .badge-text-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray)}
+    .badge-text-value{font-size:15px;font-weight:600;color:var(--black);line-height:1.2}
+
+    /* TRUST BAR */
+    .trust{background:var(--black);padding:20px 72px;display:flex;align-items:center;justify-content:center;gap:48px;overflow:hidden;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:10px;white-space:nowrap}
+    .trust-dot{width:4px;height:4px;background:var(--green);border-radius:50%;flex-shrink:0}
+    .trust-text{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45)}
+
+    /* WHY */
+    .why{padding:120px 72px;background:var(--white)}
+    .section-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:20px}
+    .section-title{font-family:var(--display);font-size:clamp(40px,5vw,64px);line-height:.95;color:var(--black);max-width:560px;margin-bottom:72px}
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--light);border:1px solid var(--light);border-radius:20px;overflow:hidden}
+    .why-card{background:var(--white);padding:44px 36px;transition:background .2s}
+    .why-card:hover{background:var(--off)}
+    .why-num{font-family:var(--display);font-size:64px;line-height:1;color:var(--black);margin-bottom:4px}
+    .why-unit{display:inline;font-size:24px;color:var(--green)}
+    .why-title{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--black);margin-bottom:12px;margin-top:8px}
+    .why-desc{font-size:14px;line-height:1.7;color:var(--gray)}
+
+    /* FEATURES */
+    .features{padding:120px 72px;background:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .features-visual{position:relative;display:flex;align-items:center;justify-content:center}
+    .features-visual-img{width:80%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;box-shadow:0 32px 80px rgba(0,0,0,.12)}
+    .features-visual-card{position:absolute;bottom:-24px;right:-16px;background:var(--white);border-radius:16px;padding:20px 24px;box-shadow:0 12px 40px rgba(0,0,0,.12);display:flex;align-items:center;gap:14px;max-width:220px}
+    .fvc-icon{font-size:28px;flex-shrink:0}
+    .fvc-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-bottom:2px}
+    .fvc-value{font-size:15px;font-weight:600;color:var(--black)}
+    .features-list{display:flex;flex-direction:column;gap:36px}
+    .feature-item{display:flex;gap:20px;align-items:flex-start}
+    .feature-icon{width:44px;height:44px;background:var(--green-l);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .feature-title{font-size:15px;font-weight:600;color:var(--black);margin-bottom:6px}
+    .feature-desc{font-size:13px;line-height:1.65;color:var(--gray)}
+
+    /* CTA SECTION */
+    .cta-section{padding:120px 72px;background:var(--black);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+    .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(90,122,94,.15) 0%,transparent 70%);pointer-events:none}
+    .cta-inner{position:relative;max-width:560px}
+    .cta-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(90,122,94,.15);color:#8FBC8F;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:40px;margin-bottom:28px}
+    .cta-h2{font-family:var(--display);font-size:clamp(48px,6vw,80px);line-height:.92;color:var(--white);margin-bottom:20px}
+    .cta-sub{font-size:15px;line-height:1.7;color:rgba(255,255,255,.45);margin-bottom:48px}
+    .cta-form-row{display:flex;gap:8px;max-width:440px;margin:0 auto 12px}
+    .cta-form-input{flex:1;height:54px;padding:0 20px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:12px;font-family:var(--body);font-size:14px;color:var(--white);outline:none;transition:border-color .2s,background .2s}
+    .cta-form-input::placeholder{color:rgba(255,255,255,.25)}
+    .cta-form-input:focus{background:rgba(255,255,255,.10);border-color:var(--green)}
+    .cta-form-btn{height:54px;padding:0 28px;background:var(--white);color:var(--black);font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.5px;border:none;border-radius:12px;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s var(--ease)}
+    .cta-form-btn:hover{background:#8FBC8F;color:var(--white);transform:scale(1.02)}
+    .cta-fine-dark{font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.3px}
+    .success-dark{display:none;flex-direction:column;align-items:center;gap:10px}
+    .success-dark.show{display:flex}
+    .cta-form-wrap.hide{display:none}
+    .sd-check{width:52px;height:52px;border:1.5px solid rgba(90,122,94,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+    .sd-check svg{stroke:#8FBC8F}
+    .sd-title{font-family:var(--display);font-size:36px;letter-spacing:2px;color:var(--white)}
+    .sd-sub{font-size:13px;color:rgba(255,255,255,.35)}
+
+    /* FOOTER */
+    footer{padding:40px 72px;background:var(--white);border-top:1px solid var(--light);display:flex;align-items:center;justify-content:space-between}
+    .footer-logo{font-family:var(--display);font-size:18px;letter-spacing:5px;color:var(--black)}
+    .footer-right{display:flex;align-items:center;gap:24px}
+    .footer-tag{font-size:11px;color:#CCCCCC;letter-spacing:1.5px;text-transform:uppercase}
+    .footer-shopify{background:var(--black);color:var(--white);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:10px 20px;border-radius:40px;text-decoration:none;transition:background .2s}
+    .footer-shopify:hover{background:var(--green)}
+
+    /* SCROLL REVEAL */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s var(--ease)}
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .reveal:nth-child(2){transition-delay:.08s}
+    .reveal:nth-child(3){transition-delay:.16s}
+
+    /* HERO ENTRANCE */
+    @keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .hero-copy>*{animation:heroIn .8s var(--ease) both}
+    .pill{animation-delay:.1s}.hero-h1{animation-delay:.2s}.hero-desc{animation-delay:.32s}.cta-group{animation-delay:.44s}
+    .hero-visual{animation:heroIn 1s var(--ease) .15s both}
+
+    /* MOBILE */
+    @media(max-width:900px){
+      nav{padding:0 24px}
+      .hero{grid-template-columns:1fr}
+      .hero-visual{min-height:70vw;order:-1}
+      .hero-copy{padding:40px 24px 64px}
+      .product-img{width:58%}
+      .badge-1{top:10%;right:4%}.badge-2{bottom:8%;left:4%}
+      .why{padding:80px 24px}.why-grid{grid-template-columns:1fr}
+      .features{padding:80px 24px;grid-template-columns:1fr}
+      .features-visual{display:none}
+      .cta-section{padding:80px 24px}
+      .cta-form-row{flex-direction:column}
+      footer{padding:32px 24px;flex-direction:column;gap:16px;text-align:center}
+      .footer-right{flex-direction:column;gap:12px}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">BOLD</a>
+  <a href="#get" class="nav-cta">10% off — Primera bolsa</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <div class="pill"><span class="pill-dot"></span>Specialty Grade · Honduras</div>
+    <h1 class="hero-h1">CAFÉ<br>LIMPIO.<br><span class="stroke">ORIGEN</span><br>ÚNICO.</h1>
+    <p class="hero-desc">Cuidás lo que comés, lo que tomás, lo que ponés en tu cuerpo. Tu café debería ser igual de honesto. Trazable. Sin mezclas.</p>
+
+    <div class="cta-group" id="hero-form">
+      <div class="cta-row">
+        <input type="email" class="cta-input" placeholder="tu@email.com" id="email-hero" autocomplete="email"/>
+        <button class="cta-btn" onclick="submitForm('hero')">Quiero el 10% off</button>
+      </div>
+      <span class="cta-fine">Sin spam. Podés darte de baja cuando quieras.</span>
+    </div>
+
+    <div class="success" id="success-hero">
+      <div class="success-check">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+      </div>
+      <div class="success-title">¡YA ESTÁ!</div>
+      <div class="success-sub">Revisá tu email — tu 10% off está en camino.</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img class="product-img" src="health.png" alt="Bold Specialty Coffee Honduras"
+      onerror="this.style.background='#EDEDEA';this.style.borderRadius='4px';this.removeAttribute('src')"/>
+    <div class="badge badge-1">
+      <div class="badge-icon green">🌱</div>
+      <div><div class="badge-text-label">Proceso</div><div class="badge-text-value">100% Lavado</div></div>
+    </div>
+    <div class="badge badge-2">
+      <div class="badge-icon dark">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="white" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l2.5 2.5"/></svg>
+      </div>
+      <div><div class="badge-text-label">Puntuación</div><div class="badge-text-value">84 pts SCA</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Origen Trazable</span></div>
+  <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">84 Puntos SCA</span></div>
+  <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Sin Mezclas</span></div>
+  <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Grano o Molido</span></div>
+  <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Honduras · Microlote</span></div>
+</div>
+
+<section class="why">
+  <div class="section-label reveal">Por qué Bold</div>
+  <h2 class="section-title reveal">LO QUE PONÉS<br>EN TU CUERPO<br>IMPORTA.</h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">84<span class="why-unit"> pts</span></div>
+      <div class="why-title">Specialty Grade</div>
+      <div class="why-desc">Certificado SCA. Por encima de 80 puntos ya es otra categoría. Acá no bajamos de eso.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">1<span class="why-unit"> origen</span></div>
+      <div class="why-title">Solo Honduras</div>
+      <div class="why-desc">Microlote trazable hasta la finca. Sabés exactamente qué estás tomando y de dónde viene.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">0<span class="why-unit"> mezclas</span></div>
+      <div class="why-title">100% Lavado</div>
+      <div class="why-desc">Proceso limpio. Acidez amable, dulce, cuerpo terso. Sin rellenos que esconden defectos.</div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-visual reveal">
+    <img class="features-visual-img" src="health.png" alt="Bold Coffee lifestyle"
+      onerror="this.style.background='#E0E0DC';this.style.boxShadow='none';this.removeAttribute('src')"/>
+    <div class="features-visual-card">
+      <div class="fvc-icon">☕</div>
+      <div><div class="fvc-label">Ideal para</div><div class="fvc-value">Espresso y filtrado</div></div>
+    </div>
+  </div>
+
+  <div class="features-list">
+    <div class="section-label reveal">Cómo funciona</div>
+    <div class="feature-item reveal">
+      <div class="feature-icon">🌿</div>
+      <div>
+        <div class="feature-title">Ingrediente único, sin sorpresas</div>
+        <div class="feature-desc">Un solo grano, un solo origen. Lo que dice la bolsa es exactamente lo que hay adentro. Sin aditivos ni mezclas que esconden defectos.</div>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon">📍</div>
+      <div>
+        <div class="feature-title">Trazable hasta la finca</div>
+        <div class="feature-desc">Sabés de qué finca viene, cómo fue procesado y por qué pasó el corte de especialidad. Transparencia total.</div>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon">⚡</div>
+      <div>
+        <div class="feature-title">Grano o molido, a tu gusto</div>
+        <div class="feature-desc">Para moler al momento o listo para usar. Paquetes de 125g — el tamaño justo para que llegue fresco cada vez.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="get">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Oferta de lanzamiento</div>
+    <h2 class="cta-h2">TU PRIMERA<br>BOLSA CON<br>10% OFF</h2>
+    <p class="cta-sub">Dejá tu email y te mandamos el código ahora mismo. Sin spam, solo café que vale la pena.</p>
+
+    <div class="cta-form-wrap" id="cta-form">
+      <div class="cta-form-row">
+        <input type="email" class="cta-form-input" placeholder="tu@email.com" id="email-cta" autocomplete="email"/>
+        <button class="cta-form-btn" onclick="submitForm('cta')">Quiero el descuento →</button>
+      </div>
+      <p class="cta-fine-dark">Sin spam. Podés darte de baja cuando quieras.</p>
+    </div>
+
+    <div class="success-dark" id="success-cta">
+      <div class="sd-check">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l5 5L18 6"/></svg>
+      </div>
+      <div class="sd-title">PERFECTO.</div>
+      <div class="sd-sub">Revisá tu email. El 10% off está en camino.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">BOLD</div>
+  <div class="footer-right">
+    <span class="footer-tag">Specialty Coffee · Honduras</span>
+    <a href="https://boldcoffeehq.myshopify.com" class="footer-shopify" target="_blank">Ver tienda →</a>
+  </div>
+</footer>
+
+<script>
+function submitForm(id) {
+  const input = document.getElementById('email-' + id);
+  const email = input.value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    input.style.borderColor = '#E55';
+    input.focus();
+    setTimeout(() => input.style.borderColor = '', 1500);
+    return;
+  }
+
+  console.log('[BOLD] Email:', email, '| Persona: health');
+
+  // 1. Disparar evento Lead en Meta Pixel
+  if (typeof fbq === 'function') {
+    fbq('track', 'Lead', {
+      content_name: 'health',
+      content_category: 'bold-poc',
+      value: 0,
+      currency: 'ARS'
+    });
+    console.log('[BOLD] Meta Pixel Lead event fired');
+  }
+
+  // 2. POST silencioso a Formspree (no bloquea el redirect)
+  fetch('https://formspree.io/f/mbdpgrbr', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ email: email, persona: 'health', source: 'bold-poc' })
+  }).then(() => console.log('[BOLD] Formspree OK'))
+    .catch(() => console.warn('[BOLD] Formspree failed'));
+
+  // 3. Redirect inmediato a Shopify con descuento
+  window.location.href = 'https://bold.coffee/products/cafe-de-especialidad-honduras-lavado-84pts-sca?ref=health&discount=BOLD10';
+}
+['email-hero','email-cta'].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('keydown', e => { if(e.key==='Enter') submitForm(id.replace('email-','')); });
+});
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)} });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

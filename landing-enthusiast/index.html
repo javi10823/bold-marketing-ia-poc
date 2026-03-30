@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Meta Pixel Events -->
+  <script>
+    // Track PageView on load (already fired by Shopify pixel on bold.coffee)
+    // Here we track landing-specific events
+    window.fbq = window.fbq || function() {
+      (window.fbq.q = window.fbq.q || []).push(arguments);
+    };
+    
+    // Fire ViewContent when landing loads
+    window.addEventListener('load', function() {
+      if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', {
+          content_name: 'Bold Coffee Landing',
+          content_category: window.PERSONA_KEY || 'unknown',
+          currency: 'USD',
+          value: 44.00
+        });
+      }
+    });
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bold — El Grano Lo Es Todo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0D0C0B;
+      --dark:     #141210;
+      --dark-2:   #1A1816;
+      --dark-3:   #222018;
+      --white:    #F2EDE6;
+      --amber:    #C87D2A;
+      --amber-l:  #E09B4A;
+      --amber-d:  #8A5518;
+      --amber-bg: rgba(200,125,42,0.07);
+      --mid:      #706860;
+      --border:   rgba(200,125,42,0.12);
+      --display:  'Bebas Neue', sans-serif;
+      --body:     'Montserrat', sans-serif;
+      --mono:     'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      font-weight: 300;
+      color: var(--white);
+      background: var(--black);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── GRID TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(.22,1,.36,1),
+                  transform 0.7s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.36s; }
+    .reveal-left {
+      opacity: 0; transform: translateX(-28px);
+      transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right {
+      opacity: 0; transform: translateX(28px);
+      transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(13,12,11,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left {
+      display: flex; align-items: center; gap: 24px;
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 20px;
+      letter-spacing: 6px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-status {
+      display: flex; align-items: center; gap: 7px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+      animation: blink 2.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+
+    .nav-cta {
+      background: var(--amber) !important;
+      color: var(--black) !important;
+      padding: 9px 20px;
+      font-weight: 500 !important;
+      letter-spacing: 1px !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover {
+      background: var(--amber-l) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 60px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px 80px 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Amber glow bottom-left */
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse, rgba(200,125,42,0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: var(--amber);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      background: var(--amber-bg);
+      transition: border-color 0.2s;
+    }
+    .tag:hover { border-color: rgba(200,125,42,0.4); }
+
+    .hero-headline {
+      font-family: var(--display);
+      font-size: clamp(72px, 9.5vw, 130px);
+      line-height: 0.87;
+      color: var(--white);
+      letter-spacing: 1px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .hero-headline .dim { color: rgba(242,237,230,0.18); }
+    .hero-headline .amber { color: var(--amber); }
+
+    /* Data row */
+    .hero-data {
+      display: flex; gap: 0;
+      border: 1px solid var(--border);
+      width: fit-content;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .data-cell {
+      padding: 14px 22px;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .data-cell:last-child { border-right: none; }
+    .data-cell:hover { background: var(--amber-bg); }
+
+    .data-label {
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 400;
+      color: var(--amber);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .data-val {
+      font-family: var(--display);
+      font-size: 26px;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-sub strong { color: rgba(242,237,230,0.7); font-weight: 500; }
+
+    /* CTA row */
+    .hero-cta {
+      display: flex; align-items: center; gap: 18px;
+    }
+
+    .btn-amber {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--amber);
+      color: var(--black);
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 15px 30px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(200,125,42,0.25);
+    }
+    .btn-amber:hover {
+      background: var(--amber-l);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(200,125,42,0.4);
+    }
+    .btn-amber svg { transition: transform 0.2s; }
+    .btn-amber:hover svg { transform: translateX(4px); }
+
+    .btn-mono-ghost {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--mid);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .btn-mono-ghost:hover { color: var(--amber); }
+
+    /* ─── HERO RIGHT ─── */
+    .hero-right {
+      background: var(--dark);
+      border-left: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Scan lines */
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,0.06) 3px,
+        rgba(0,0,0,0.06) 4px
+      );
+      pointer-events: none;
+    }
+
+    .product-stage {
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+    }
+
+    .product-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 32px 80px rgba(0,0,0,0.7));
+      position: relative; z-index: 1;
+    }
+
+    .product-stage-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display);
+      font-size: 72px;
+      letter-spacing: 10px;
+      color: rgba(200,125,42,0.07);
+      position: relative; z-index: 1;
+    }
+
+    /* Corner labels */
+    .corner-tl, .corner-br {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: rgba(200,125,42,0.35);
+      letter-spacing: 1px;
+    }
+    .corner-tl { top: -20px; left: 0; }
+    .corner-br { bottom: -20px; right: 0; }
+
+    /* Score pill */
+    .score-pill {
+      position: absolute;
+      bottom: 32px;
+      left: -32px;
+      background: var(--amber);
+      color: var(--black);
+      padding: 14px 20px;
+      z-index: 2;
+      box-shadow: 0 8px 32px rgba(200,125,42,0.3);
+    }
+
+    .score-pill-num {
+      font-family: var(--display);
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .score-pill-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      opacity: 0.7;
+    }
+
+    /* ─── SPECS SECTION ─── */
+    .specs {
+      background: var(--dark-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative; z-index: 1;
+    }
+
+    .specs-header {
+      padding: 24px 64px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .specs-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .specs-title::before {
+      content: '//';
+      opacity: 0.4;
+    }
+
+    .specs-ref {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(242,237,230,0.15);
+      letter-spacing: 1px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .spec-cell {
+      padding: 40px 48px;
+      border-right: 1px solid var(--border);
+      transition: background 0.25s;
+    }
+    .spec-cell:last-child { border-right: none; }
+    .spec-cell:hover { background: var(--amber-bg); }
+
+    .spec-key {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--amber);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .spec-val {
+      font-family: var(--display);
+      font-size: 32px;
+      color: var(--white);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .spec-desc {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ─── MANIFESTO ─── */
+    .manifesto {
+      padding: 120px 64px;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .manifesto-left { }
+
+    .manifesto-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .manifesto-tag::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--amber);
+    }
+
+    .manifesto-headline {
+      font-family: var(--display);
+      font-size: clamp(44px, 5.5vw, 72px);
+      line-height: 0.9;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+    .manifesto-headline .amber { color: var(--amber); }
+
+    .manifesto-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--mid);
+      margin-bottom: 16px;
+    }
+    .manifesto-body strong { color: rgba(242,237,230,0.75); font-weight: 500; }
+
+    .manifesto-code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--border);
+      padding: 14px 20px;
+      margin: 24px 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* Feature list */
+    .feature-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      font-size: 14px;
+      color: rgba(242,237,230,0.55);
+    }
+
+    .feat-bullet {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Right: terminal card */
+    .terminal {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      background: var(--dark-3);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .t-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .t-dot-1 { background: rgba(255,90,90,0.5); }
+    .t-dot-2 { background: rgba(255,190,50,0.5); }
+    .t-dot-3 { background: rgba(80,200,80,0.5); }
+
+    .t-title {
+      margin-left: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(242,237,230,0.3);
+      letter-spacing: 1px;
+    }
+
+    .terminal-body {
+      padding: 28px 24px;
+    }
+
+    .t-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .t-prompt { color: var(--amber); }
+    .t-cmd { color: rgba(242,237,230,0.5); }
+    .t-val { color: var(--white); font-weight: 400; }
+    .t-ok { color: #6EC97A; }
+    .t-dim { color: rgba(242,237,230,0.2); }
+    .t-cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--amber);
+      animation: cursorBlink 1.2s step-end infinite;
+      vertical-align: text-bottom;
+      margin-left: 2px;
+    }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ─── PROCESS BAR ─── */
+    .process {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 64px;
+      position: relative; z-index: 1;
+    }
+
+    .process-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .process-label::before { content: '//'; opacity: 0.4; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    /* Connecting line */
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 16px; left: 16px; right: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--amber) 0%, rgba(200,125,42,0.2) 100%);
+    }
+
+    .process-step { padding: 0 24px 0 0; }
+
+    .step-dot {
+      width: 32px; height: 32px;
+      border: 1px solid var(--amber);
+      background: var(--dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      font-weight: 500;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+      transition: background 0.2s;
+    }
+    .step-dot:hover { background: var(--amber-bg); }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--dark-2);
+      padding: 100px 64px;
+      border-top: 1px solid var(--border);
+      position: relative; z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Big background number */
+    .cta-section::before {
+      content: '84';
+      position: absolute;
+      right: -20px; top: -40px;
+      font-family: var(--display);
+      font-size: 360px;
+      color: rgba(200,125,42,0.025);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .cta-inner {
+      max-width: 560px;
+      position: relative;
+    }
+
+    .cta-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cta-tag::before { content: '//'; opacity: 0.4; }
+
+    .cta-headline {
+      font-family: var(--display);
+      font-size: clamp(48px, 6.5vw, 88px);
+      line-height: 0.9;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .cta-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--mid);
+      margin-bottom: 40px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Form */
+    .cta-form-row {
+      display: flex; gap: 0;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .cta-input {
+      flex: 1;
+      padding: 17px 20px;
+      background: rgba(255,255,255,0.03);
+      border: none;
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 300;
+      outline: none;
+      transition: background 0.2s;
+    }
+    .cta-input::placeholder { color: rgba(242,237,230,0.2); }
+    .cta-input:focus { background: rgba(200,125,42,0.04); }
+
+    .cta-btn {
+      padding: 17px 28px;
+      background: var(--amber);
+      border: none;
+      color: var(--black);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cta-btn:hover { background: var(--amber-l); }
+    .cta-btn svg { transition: transform 0.2s; }
+    .cta-btn:hover svg { transform: translateX(3px); }
+
+    .cta-hint {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(242,237,230,0.18);
+      letter-spacing: 0.5px;
+    }
+    .cta-hint::before { content: '// '; }
+
+    /* Success */
+    .success-state {
+      display: none; flex-direction: column; gap: 14px;
+    }
+    .success-state.visible { display: flex; }
+    .cta-form-wrap.hidden { display: none; }
+
+    .success-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber);
+      letter-spacing: 2px;
+    }
+
+    .success-title {
+      font-family: var(--display);
+      font-size: 48px;
+      color: var(--white);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .success-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.5px;
+    }
+    .success-sub::before { content: '// '; color: var(--amber); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 18px;
+      letter-spacing: 6px;
+      color: var(--white);
+    }
+
+    .footer-mono {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(200,125,42,0.35);
+      letter-spacing: 1px;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 80px 24px 56px; }
+      .hero-right { padding: 48px 24px; border-left: none; border-top: 1px solid var(--border); }
+      .score-pill { left: 0; bottom: 24px; }
+
+      .specs-header { padding: 20px 24px; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .spec-cell:nth-child(2) { border-right: none; }
+      .spec-cell:nth-child(3) { border-right: 1px solid var(--border); }
+      .spec-cell { padding: 28px 24px; }
+
+      .manifesto { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+
+      .process { padding: 56px 24px; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .process-steps::before { display: none; }
+
+      .cta-section { padding: 80px 24px; }
+      .cta-form-row { flex-direction: column; }
+      .cta-btn { justify-content: center; }
+
+      footer { padding: 28px 24px; flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-left">
+      <a href="#" class="nav-logo">BOLD</a>
+      <div class="nav-status">
+        <div class="status-dot"></div>
+        SPECIALTY_GRADE
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#specs">ficha_tecnica</a></li>
+      <li><a href="#process">proceso</a></li>
+      <li><a href="#cta" class="nav-cta">→ 10% off</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tags reveal">
+        <span class="tag">HON · 2024/25</span>
+        <span class="tag">LAVADO</span>
+        <span class="tag">84 PTS SCA</span>
+        <span class="tag">SPECIALTY</span>
+      </div>
+
+      <h1 class="hero-headline reveal reveal-d1">
+        EL<br>
+        <span class="dim">GRANO</span><br>
+        LO ES<br>
+        <span class="amber">TODO.</span>
+      </h1>
+
+      <div class="hero-data reveal reveal-d2">
+        <div class="data-cell">
+          <div class="data-label">Score</div>
+          <div class="data-val">84+</div>
+        </div>
+        <div class="data-cell">
+          <div class="data-label">Bloom</div>
+          <div class="data-val">45s</div>
+        </div>
+        <div class="data-cell">
+          <div class="data-label">Ratio</div>
+          <div class="data-val">1:15</div>
+        </div>
+        <div class="data-cell">
+          <div class="data-label">Proceso</div>
+          <div class="data-val">LAV</div>
+        </div>
+      </div>
+
+      <p class="hero-sub reveal reveal-d3">
+        Si entendés los números de arriba, ya sabés que
+        <strong>sin buen grano todo lo demás es ruido.</strong>
+        Empezá desde donde corresponde.
+      </p>
+
+      <div class="hero-cta reveal reveal-d4">
+        <a href="#cta" class="btn-amber">
+          Conseguir 10% off
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#specs" class="btn-mono-ghost">ver ficha_tecnica →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="product-stage reveal reveal-right">
+        <div class="corner-tl">BOL-HON-24-LAV</div>
+        <div class="corner-br">© 2024/25</div>
+
+        <!-- Reemplazar con imagen Nano Banana (contexto barista) -->
+        <img src="enthusiast.png" alt="Bold Coffee Honduras"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="product-stage-placeholder" style="display:none;">BOLD</div>
+
+        <div class="score-pill">
+          <div class="score-pill-num">84</div>
+          <div class="score-pill-label">PTS SCA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SPECS ─── -->
+  <section class="specs" id="specs">
+    <div class="specs-header">
+      <div class="specs-title">Ficha Técnica</div>
+      <div class="specs-ref">REF: BOL-HON-24-LAV-84</div>
+    </div>
+    <div class="specs-grid">
+      <div class="spec-cell reveal">
+        <div class="spec-key">Origen</div>
+        <div class="spec-val">Honduras</div>
+        <div class="spec-desc">Microlote trazable hasta finca. Temporada 2024/25. Altura 1600–1900 msnm.</div>
+      </div>
+      <div class="spec-cell reveal reveal-d1">
+        <div class="spec-key">Proceso</div>
+        <div class="spec-val">Lavado</div>
+        <div class="spec-desc">100% washed. El proceso más limpio que existe. Acidez nítida, dulce, cuerpo terso.</div>
+      </div>
+      <div class="spec-cell reveal reveal-d2">
+        <div class="spec-key">Puntuación</div>
+        <div class="spec-val">84 SCA</div>
+        <div class="spec-desc">Specialty grade certificado. Por encima de 80 ya es otra categoría. Evaluado por Q-Grader.</div>
+      </div>
+      <div class="spec-cell reveal reveal-d3">
+        <div class="spec-key">Notas de cata</div>
+        <div class="spec-val">Dulce</div>
+        <div class="spec-desc">Acidez amable. Caramelo, fruta suave. Ideal V60 · Aeropress · Espresso.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MANIFESTO ─── -->
+  <section class="manifesto">
+    <div class="manifesto-left">
+      <div class="manifesto-tag reveal">El punto</div>
+      <h2 class="manifesto-headline reveal reveal-d1">
+        SIN BUEN<br>GRANO,<br>TODO ES<br><span class="amber">RUIDO.</span>
+      </h2>
+
+      <div class="manifesto-code reveal reveal-d2">
+        if (grano.quality &lt; specialty) {`{`}<br>
+        &nbsp;&nbsp;resultado = "ruido";<br>
+        &nbsp;&nbsp;return waste_of_time;<br>
+        {`}`}
+      </div>
+
+      <p class="manifesto-body reveal reveal-d3">
+        Ya hiciste el switch. Compraste el equipo correcto.
+        Estudiaste la extracción. Sabés que el TDS importa y que
+        <strong>el bloom de 45 segundos no es negociable.</strong><br><br>
+        La única variable que todavía podés mejorar es el punto de partida.
+        <strong>Bold es ese punto.</strong>
+      </p>
+
+      <ul class="feature-list reveal reveal-d4">
+        <li>
+          <span class="feat-bullet">→</span>
+          Microlote Honduras, certificado specialty 84+ SCA
+        </li>
+        <li>
+          <span class="feat-bullet">→</span>
+          Proceso 100% lavado — acidez limpia, dulce, cuerpo terso
+        </li>
+        <li>
+          <span class="feat-bullet">→</span>
+          Trazable desde finca hasta tu bolsa
+        </li>
+        <li>
+          <span class="feat-bullet">→</span>
+          Disponible en grano entero o molido · 125g
+        </li>
+      </ul>
+
+      <a href="#cta" class="btn-amber reveal reveal-d4" style="display:inline-flex; align-items:center; gap:10px;">
+        Quiero el 10% off
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Terminal card -->
+    <div class="terminal reveal reveal-right">
+      <div class="terminal-header">
+        <div class="t-dot t-dot-1"></div>
+        <div class="t-dot t-dot-2"></div>
+        <div class="t-dot t-dot-3"></div>
+        <span class="t-title">bold_coffee_analyzer.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">bold --scan Honduras_LAV_84</span></div>
+        <div class="t-line t-dim">Analyzing coffee profile...</div>
+        <br>
+        <div class="t-line"><span class="t-prompt">origin</span>       <span class="t-val">Honduras · Microlote</span></div>
+        <div class="t-line"><span class="t-prompt">altitude</span>     <span class="t-val">1600–1900 msnm</span></div>
+        <div class="t-line"><span class="t-prompt">process</span>      <span class="t-val">Washed (100%)</span></div>
+        <div class="t-line"><span class="t-prompt">score</span>        <span class="t-val">84.25 pts SCA</span></div>
+        <div class="t-line"><span class="t-prompt">acidity</span>      <span class="t-val">Bright / Clean</span></div>
+        <div class="t-line"><span class="t-prompt">body</span>         <span class="t-val">Medium / Smooth</span></div>
+        <div class="t-line"><span class="t-prompt">sweetness</span>    <span class="t-val">High (caramel)</span></div>
+        <div class="t-line"><span class="t-prompt">bloom</span>        <span class="t-val">45s @ 93°C</span></div>
+        <div class="t-line"><span class="t-prompt">ratio</span>        <span class="t-val">1:15 – 1:17</span></div>
+        <br>
+        <div class="t-line"><span class="t-ok">✓ SPECIALTY GRADE CONFIRMED</span></div>
+        <div class="t-line"><span class="t-ok">✓ SINGLE ORIGIN VERIFIED</span></div>
+        <div class="t-line"><span class="t-ok">✓ ZERO BLENDS DETECTED</span></div>
+        <br>
+        <div class="t-line t-dim"><span class="t-prompt">$ </span><span class="t-cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ─── -->
+  <section class="process" id="process">
+    <div class="process-label reveal">Del grano a tu taza</div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-dot">01</div>
+        <div class="step-title">Finca · Honduras</div>
+        <div class="step-desc">Microlote seleccionado. 1600–1900 msnm. Cosecha 2024/25.</div>
+      </div>
+      <div class="process-step reveal reveal-d1">
+        <div class="step-dot">02</div>
+        <div class="step-title">Proceso Lavado</div>
+        <div class="step-desc">Despulpado y fermentado en agua. El proceso más limpio del mercado.</div>
+      </div>
+      <div class="process-step reveal reveal-d2">
+        <div class="step-dot">03</div>
+        <div class="step-title">Evaluación Q-Grader</div>
+        <div class="step-desc">Cupping certificado. 84.25 puntos SCA. Specialty grade confirmado.</div>
+      </div>
+      <div class="process-step reveal reveal-d3">
+        <div class="step-dot">04</div>
+        <div class="step-title">Tu bolsa · 125g</div>
+        <div class="step-desc">Grano entero o molido. Trazable. Sin mezclas. Listo para extraer.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section" id="cta">
+    <div class="cta-inner">
+      <div class="cta-tag reveal">Acceso de lanzamiento</div>
+      <h2 class="cta-headline reveal reveal-d1">
+        PRIMER<br>BOLSA<br>10% OFF
+      </h2>
+      <p class="cta-sub reveal reveal-d2">
+        // Email → código → probás el grano<br>
+        // Sin spam. Solo drops de café y novedades de origen.
+      </p>
+
+      <div class="cta-form-wrap reveal reveal-d3">
+        <div class="cta-form-row">
+          <input type="email" class="cta-input" id="cta-email" placeholder="tu@email.com">
+          <button class="cta-btn" onclick="handleSubmit()">
+            → Activar
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="cta-hint">sin spam · podés cancelar cuando quieras</div>
+      </div>
+
+      <div class="success-state" id="success">
+        <div class="success-code">// STATUS: 200 OK</div>
+        <div class="success-title">CONFIRMADO.</div>
+        <div class="success-sub">Chequeá tu inbox. El 10% off está en camino.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-logo">BOLD</div>
+    <div class="footer-mono">specialty_coffee.hn · v2024.25 · © 2026</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+    // Hero immediate
+    document.querySelectorAll('.hero .reveal, .hero .reveal-right').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 80 + i * 100);
+    });
+
+    // Submit
+    function handleSubmit() {
+      const emailInput = document.getElementById('cta-email');
+      const email = emailInput.value.trim();
+      if (!email || !email.includes('@')) {
+        emailInput.style.outline = '1px solid rgba(255,80,80,0.6)';
+        emailInput.focus();
+        setTimeout(() => emailInput.style.outline = '', 1500);
+        return;
+      }
+
+      // Fire Lead event to Meta Pixel
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: 'Bold Coffee Lead',
+          content_category: 'enthusiast',
+          currency: 'USD',
+          value: 44.00
+        });
+      }
+      window.PERSONA_KEY = 'enthusiast';
+
+      console.log('Lead captured:', email, '| persona: enthusiast');
+
+      // POST silencioso a Formspree — el usuario no ve nada
+      fetch('https://formspree.io/f/mqegpzjq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email: email, persona: 'enthusiast', source: 'bold-poc' })
+      }).catch(() => {}); // silencioso — no bloquea el redirect
+
+      // Redirect directo a Shopify
+      window.location.href = 'https://bold.coffee/products/cafe-de-especialidad-honduras-lavado-84pts-sca?ref=enthusiast&discount=BOLD10';
+    }
+
+    document.getElementById('cta-email').addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSubmit();
+    });
+  </script>
+
+</body>
+</html>
